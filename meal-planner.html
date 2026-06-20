@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Glanton Kitchen</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+  :root {
+    --red: #C8102E;
+    --navy: #003DA5;
+    --gold: #F5A623;
+    --dark: #1a1a2e;
+    --surface: #ffffff;
+    --surface2: #f8f9ff;
+    --surface3: #eef1ff;
+    --border: #e2e6f0;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --green: #10b981;
+    --green-light: #d1fae5;
+    --orange: #f59e0b;
+    --orange-light: #fef3c7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--surface2);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, #001f6b 100%);
+    color: white;
+    padding: 20px 20px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,61,165,0.3);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .brand { display: flex; align-items: center; gap: 10px; }
+
+  .brand-icon {
+    width: 38px; height: 38px;
+    background: var(--gold);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+  }
+
+  .brand-sub { font-size: 10px; opacity: 0.65; letter-spacing: 0.8px; text-transform: uppercase; }
+
+  .budget-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 14px;
+    text-align: right;
+  }
+
+  .budget-pill .amt { font-size: 18px; font-weight: 700; color: var(--gold); }
+  .budget-pill .lbl { font-size: 10px; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.4px; display: block; }
+
+  .budget-bar-track {
+    height: 5px; background: rgba(255,255,255,0.18);
+    border-radius: 3px; overflow: hidden;
+  }
+
+  .budget-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #ff6b6b);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  .budget-bar-labels {
+    display: flex; justify-content: space-between;
+    margin-top: 5px; font-size: 10px; opacity: 0.6;
+  }
+
+  /* SHARE BANNER */
+  .share-banner {
+    background: linear-gradient(135deg, #065f46, #047857);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .share-banner-text {
+    font-size: 12px;
+    color: white;
+    opacity: 0.9;
+  }
+
+  .share-banner-text strong { display: block; font-size: 13px; opacity: 1; }
+
+  .share-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+  .btn-share {
+    padding: 7px 12px;
+    border-radius: 20px;
+    border: none;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .btn-share-thomas { background: var(--navy); color: white; }
+  .btn-share-lesley { background: var(--red); color: white; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    background: white;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    position: sticky;
+    top: 112px;
+    z-index: 99;
+  }
+
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex: 1; min-width: 64px;
+    padding: 11px 6px;
+    text-align: center;
+    font-size: 11px; font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab.active { color: var(--navy); border-bottom-color: var(--navy); }
+  .tab-icon { font-size: 17px; display: block; margin-bottom: 1px; }
+
+  /* CONTENT */
+  .content { padding: 16px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .card-pad { padding: 16px; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .section-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* DAY CARDS */
+  .day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .day-left { display: flex; align-items: center; gap: 12px; }
+
+  .day-badge {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: var(--surface3);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .day-badge .dow { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--navy); }
+  .day-badge .num { font-size: 19px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+
+  .meal-name { font-weight: 600; font-size: 15px; }
+  .meal-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .day-cost { text-align: right; flex-shrink: 0; }
+  .cost-num { font-weight: 700; font-size: 17px; color: var(--green); }
+  .cost-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+
+  .day-body {
+    border-top: 1px solid var(--border);
+    padding: 14px 16px;
+    display: none;
+  }
+
+  .day-body.open { display: block; }
+
+  .meal-desc {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.6; margin-bottom: 12px;
+  }
+
+  .ing-title {
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--navy); margin-bottom: 8px;
+  }
+
+  .ing-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+
+  .ing-tag {
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 11px;
+    font-size: 12px;
+    color: var(--navy);
+  }
+
+  .btn-add {
+    width: 100%; padding: 11px;
+    background: var(--navy); color: white;
+    border: none; border-radius: 10px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .btn-add.added { background: var(--green); }
+
+  /* WEEKEND */
+  .weekend-banner {
+    background: linear-gradient(135deg, var(--red) 0%, #7b0019 100%);
+    border-radius: 16px;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .wb-icon { font-size: 30px; margin-bottom: 6px; }
+  .wb-title { font-family: 'Playfair Display', serif; font-size: 20px; }
+  .wb-sub { font-size: 12px; opacity: 0.75; margin-top: 4px; }
+  .wb-budget { font-size: 26px; font-weight: 700; color: var(--gold); margin-top: 8px; }
+  .wb-per { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+
+  /* SHOPPING LIST */
+  .list-topbar {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .badge {
+    background: var(--red); color: white;
+    border-radius: 20px; padding: 4px 11px;
+    font-size: 12px; font-weight: 700;
+  }
+
+  .badge.green { background: var(--green); }
+
+  .costco-tip {
+    background: var(--orange-light);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 10px 10px 0;
+    padding: 11px 14px;
+    font-size: 13px; color: #78350f;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .cat-label {
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--muted);
+    padding: 0 4px;
+    margin-bottom: 8px; margin-top: 4px;
+  }
+
+  .list-item {
+    background: white;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+    border: 1px solid var(--border);
+    transition: opacity 0.25s;
+  }
+
+  .list-item.checked { opacity: 0.42; }
+
+  .chk {
+    width: 24px; height: 24px;
+    border-radius: 7px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+
+  .chk.on { background: var(--green); border-color: var(--green); color: white; }
+
+  .li-info { flex: 1; }
+  .li-name { font-weight: 500; font-size: 14px; }
+  .li-note { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .li-price { font-weight: 700; font-size: 14px; color: var(--navy); flex-shrink: 0; }
+
+  .total-row {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    margin: 4px 0 14px;
+  }
+
+  .total-line {
+    display: flex; justify-content: space-between;
+    padding: 5px 0;
+  }
+
+  .total-line:not(:last-child) { border-bottom: 1px solid var(--border); }
+  .total-line .lbl { font-size: 13px; color: var(--muted); }
+  .total-line .val { font-weight: 700; font-size: 14px; }
+
+  /* BUTTONS */
+  .btn-full {
+    width: 100%; padding: 14px;
+    border-radius: 13px; border: none;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 10px;
+    transition: opacity 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-full:active { opacity: 0.85; }
+  .btn-navy { background: var(--navy); color: white; }
+  .btn-red { background: var(--red); color: white; }
+  .btn-green { background: var(--green); color: white; }
+  .btn-outline { background: white; color: var(--navy); border: 2px solid var(--navy); }
+  .btn-gold { background: var(--gold); color: var(--dark); }
+
+  /* AI SECTION */
+  .ai-card {
+    background: linear-gradient(135deg, #0f0c29, #302b63);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-card::before {
+    content: '';
+    position: absolute;
+    top: -40%; right: -10%;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .ai-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; margin-bottom: 5px; }
+  .ai-title { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 6px; }
+  .ai-desc { font-size: 13px; opacity: 0.72; line-height: 1.5; margin-bottom: 14px; }
+
+  .ai-row { display: flex; gap: 8px; }
+
+  .ai-input {
+    flex: 1; padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    color: white; font-size: 13px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .ai-input::placeholder { color: rgba(255,255,255,0.38); }
+  .ai-input:focus { outline: none; border-color: var(--gold); }
+
+  .btn-ai {
+    padding: 11px 16px;
+    background: var(--gold); color: var(--dark);
+    border: none; border-radius: 10px;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .ai-resp {
+    margin-top: 14px;
+    background: rgba(255,255,255,0.09);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13px; line-height: 1.65;
+    display: none;
+  }
+
+  .ai-resp.on { display: block; }
+
+  /* DOTS */
+  .dots { display: flex; gap: 5px; align-items: center; }
+  .dots span {
+    width: 7px; height: 7px;
+    background: var(--gold); border-radius: 50%;
+    animation: dp 1.2s ease-in-out infinite;
+  }
+  .dots span:nth-child(2) { animation-delay: 0.2s; }
+  .dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dp { 0%,80%,100%{transform:scale(0.55);opacity:0.4;} 40%{transform:scale(1);opacity:1;} }
+
+  /* BUDGET CARDS */
+  .b-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .b-grid.single { grid-template-columns: 1fr; }
+
+  .bcard {
+    background: white;
+    border-radius: 14px;
+    padding: 15px;
+    border: 1px solid var(--border);
+  }
+
+  .bcard.span2 { grid-column: 1 / -1; }
+
+  .bc-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
+  .bc-val { font-size: 26px; font-weight: 700; line-height: 1; }
+  .bc-val.green { color: var(--green); }
+  .bc-val.red { color: var(--red); }
+  .bc-val.navy { color: var(--navy); }
+  .bc-val.gold { color: var(--gold); }
+  .bc-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .prog { height: 7px; background: var(--border); border-radius: 4px; margin-top: 9px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
+  .prog-fill.g { background: var(--green); }
+  .prog-fill.o { background: var(--orange); }
+  .prog-fill.r { background: var(--red); }
+
+  /* TIPS */
+  .tip {
+    background: white;
+    border-radius: 14px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    display: flex; gap: 13px; align-items: flex-start;
+  }
+
+  .tip-ic {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+
+  .tip-title { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+  .tip-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .tip-save { font-size: 12px; font-weight: 700; color: var(--green); margin-top: 5px; }
+
+  /* DEALS */
+  .deal-ta {
+    width: 100%; padding: 12px;
+    border-radius: 10px; border: 1px solid var(--border);
+    font-family: 'Inter', sans-serif; font-size: 13px;
+    resize: none; height: 80px; color: var(--text);
+  }
+  .deal-ta:focus { outline: none; border-color: var(--navy); }
+
+  .deal-result {
+    background: var(--green-light);
+    border-radius: 12px; padding: 14px;
+    margin-top: 12px;
+    font-size: 13px; line-height: 1.65;
+    color: #065f46; display: none;
+  }
+  .deal-result.on { display: block; }
+
+  /* NOTIFY TOAST */
+  .toast {
+    position: fixed; bottom: 90px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--dark); color: white;
+    padding: 12px 20px; border-radius: 25px;
+    font-size: 13px; font-weight: 500;
+    opacity: 0; pointer-events: none;
+    transition: all 0.3s; z-index: 200;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* FAB */
+  .fab {
+    position: fixed; bottom: 24px; right: 20px;
+    width: 54px; height: 54px;
+    background: var(--red); border-radius: 50%;
+    border: none; color: white; font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(200,16,46,0.45);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 50; transition: transform 0.2s;
+  }
+  .fab:active { transform: scale(0.92); }
+
+  /* SPEND ROWS */
+  .spend-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .spend-row:last-child { border-bottom: none; }
+  .spend-left { display: flex; align-items: center; gap: 10px; }
+  .spend-ic { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .spend-name { font-weight: 500; font-size: 14px; }
+  .spend-sub { font-size: 12px; color: var(--muted); }
+  .spend-amt { font-weight: 700; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-icon">🛒</div>
+      <div>
+        <div class="brand-name">Glanton Kitchen</div>
+        <div class="brand-sub">Family Meal Planner</div>
+      </div>
+    </div>
+    <div class="budget-pill">
+      <span class="amt" id="remainBudget">$412</span>
+      <span class="lbl">left this week</span>
+    </div>
+  </div>
+  <div class="budget-bar-track">
+    <div class="budget-bar-fill" style="width:35%"></div>
+  </div>
+  <div class="budget-bar-labels">
+    <span>$238 spent</span>
+    <span>$650 monthly budget</span>
+  </div>
+</div>
+
+<!-- SHARE BANNER -->
+<div class="share-banner">
+  <div class="share-banner-text">
+    <strong>📤 Share this page</strong>
+    Send the live list to your phone
+  </div>
+  <div class="share-btns">
+    <button class="btn-share btn-share-thomas" onclick="sendSMS('thomas')">📱 Thomas</button>
+    <button class="btn-share btn-share-lesley" onclick="sendSMS('lesley')">📱 Lesley</button>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="tab('planner')"><span class="tab-icon">📅</span>Week</div>
+  <div class="tab" onclick="tab('list')"><span class="tab-icon">🛒</span>List</div>
+  <div class="tab" onclick="tab('ai')"><span class="tab-icon">✨</span>AI Chef</div>
+  <div class="tab" onclick="tab('deals')"><span class="tab-icon">🏷️</span>Deals</div>
+  <div class="tab" onclick="tab('budget')"><span class="tab-icon">💰</span>Budget</div>
+</div>
+
+<!-- ============= WEEK PLANNER ============= -->
+<div class="content">
+<div id="s-planner" class="section active">
+
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+    <div class="section-title" style="margin-bottom:0;">Week of June 20</div>
+    <span style="font-size:12px; color:var(--muted);">Tap a day to expand</span>
+  </div>
+
+  <!-- MONDAY -->
+  <div class="card">
+    <div class="day-header" onclick="toggleDay('mon')">
+      <div class="day-left">
+        <div class="day-badge"><span class="dow">MON</span><span class="num">23</span></div>
+        <div>
+          <div class="meal-name">Rotisserie Chicken Tacos</div>
+          <div class="meal-meta">⏱ 10 min &nbsp;·&nbsp; 🍽 4 servings &nbsp;·&nbsp; ✅ Easy</div>
+        </div>
+      </div>
+      <div class="day-cost"><div class="cost-num">$12</div><div class="cost-lbl">est.</div></div>
+    </div>
+    <div class="day-body" id="b-mon">
+      <p class="meal-desc">Pull apart the Costco rotisserie chicken and serve in warm flour tortillas with shredded cheese, sour cream, and salsa. Daniel can build his own plate — he'll love it.</p>
+      <div class="ing-title">🛒 Costco Items</div>
+      <div class="ing-list">
+        <span class="ing-tag">🍗 Rotisserie chicken $4.99</span>
+        <span class="ing-tag">🌮 Flour tortillas</span>
+        <span class="ing-tag">🧀 Shredded cheese</span>
+        <span class="ing-tag">🥛 Sour cream</span>
+        <span class="ing-tag">🫙 Salsa</span>
+      </div>
+      <button class="btn-add" id="add-mon" onclick="addList('mon',this)">+ Add to Shopping List</button>
+    </div>
+  </div>
+
+  <!-- TUESDAY -->
+  <div class="card">
+    <div class="day-header" onclick="toggleDay('tue')">
+      <div class="day-left">
+        <div class="day-badge"><span class="dow">TUE</span><span class="num">24</span></div>
+        <div>
+          <div class="meal-name">Baked Salmon + Rice</div>
+          <div class="meal-meta">⏱ 20 min &nbsp;·&nbsp; 🍽 4 servings &nbsp;·&nbsp; ✅ Easy</div>
+        </div>
+      </div>
+      <div class="day-cost"><div class="cost-num">$16</div><div class="cost-lbl">est.</div></div>
+    </div>
+    <div class="day-body" id="b-tue">
+      <p class="meal-desc">Season Kirkland frozen salmon with garlic, lemon, and Cajun seasoning. Bake at 400° for 12 minutes. Serve over steam bag rice with frozen broccoli on the side.</p>
+      <div class="ing-title">🛒 Costco Items</div>
+      <div class="ing-list">
+        <span class="ing-tag">🐟 Kirkland Salmon ~$22</span>
+        <span class="ing-tag">🍚 Steam bag rice</span>
+        <span class="ing-tag">🥦 Frozen broccoli</span>
+        <span class="ing-tag">🍋 Lemon</span>
+        <span class="ing-tag">🧄 Minced garlic</span>
+      </div>
+      <button class="btn-add" id="add-tue" onclick="addList('tue',this)">+ Add to Shopping List</button>
+    </div>
+  </div>
+
+  <!-- WEDNESDAY -->
+  <div class="card">
+    <div class="day-header" onclick="toggleDay('wed')">
+      <div class="day-left">
+        <div class="day-badge"><span class="dow">WED</span><span class="num">25</span></div>
+        <div>
+          <div class="meal-name">Kirkland Lasagna Night</div>
+          <div class="meal-meta">⏱ 5 min active &nbsp;·&nbsp; 🍽 6 servings &nbsp;·&nbsp; ✅ Easy</div>
+        </div>
+      </div>
+      <div class="day-cost"><div class="cost-num">$18</div><div class="cost-lbl">est.</div></div>
+    </div>
+    <div class="day-body" id="b-wed">
+      <p class="meal-desc">Costco's family lasagna is the real deal — generous portions, great flavor. Pop it in the oven at 375° for 45 min while you decompress from the day. Pair with garlic bread from the bakery section.</p>
+      <div class="ing-title">🛒 Costco Items</div>
+      <div class="ing-list">
+        <span class="ing-tag">🫙 Kirkland Lasagna ~$16</span>
+        <span class="ing-tag">🥖 Garlic bread</span>
+        <span class="ing-tag">🥗 Salad kit</span>
+      </div>
+      <button class="btn-add" id="add-wed" onclick="addList('wed',this)">+ Add to Shopping List</button>
+    </div>
+  </div>
+
+  <!-- THURSDAY -->
+  <div class="card">
+    <div class="day-header" onclick="toggleDay('thu')">
+      <div class="day-left">
+        <div class="day-badge"><span class="dow">THU</span><span class="num">26</span></div>
+        <div>
+          <div class="meal-name">Orange Chicken + Fried Rice</div>
+          <div class="meal-meta">⏱ 15 min &nbsp;·&nbsp; 🍽 4 servings &nbsp;·&nbsp; ✅ Easy</div>
+        </div>
+      </div>
+      <div class="day-cost"><div class="cost-num">$13</div><div class="cost-lbl">est.</div></div>
+    </div>
+    <div class="day-body" id="b-thu">
+      <p class="meal-desc">Mandarin orange chicken from the freezer section — 15 min in the air fryer. Serve over Kirkland fried rice (microwaves in 4 min). Thursday dinner with zero stress.</p>
+      <div class="ing-title">🛒 Costco Items</div>
+      <div class="ing-list">
+        <span class="ing-tag">🍊 Orange Chicken ~$13</span>
+        <span class="ing-tag">🍚 Kirkland Fried Rice</span>
+        <span class="ing-tag">🥢 Soy sauce</span>
+      </div>
+      <button class="btn-add" id="add-thu" onclick="addList('thu',this)">+ Add to Shopping List</button>
+    </div>
+  </div>
+
+  <!-- WEEKEND -->
+  <div class="weekend-banner">
+    <div class="wb-icon">🍽️</div>
+    <div class="wb-title">Fri · Sat · Sun — Dining Out</div>
+    <div class="wb-sub">Your 3 restaurant nights. Budgeted and guilt-free.</div>
+    <div class="wb-budget">$1,100 / month</div>
+    <div class="wb-per">~$275/week · ~$92/outing</div>
+  </div>
+
+</div>
+
+<!-- ============= SHOPPING LIST ============= -->
+<div id="s-list" class="section">
+
+  <div class="list-topbar">
+    <div class="section-title" style="margin-bottom:0;">Costco Run</div>
+    <span class="badge" id="listBadge">12 items</span>
+  </div>
+
+  <div class="costco-tip">
+    💡 <strong>Best time:</strong> Saturday before 10am — shortest lines. Rotisserie chickens are freshest after 11am. Plan accordingly!
+  </div>
+
+  <div class="cat-label">🥩 Proteins</div>
+  <div class="list-item" id="li-1"><div class="chk" onclick="chk('li-1',this)"></div><div class="li-info"><div class="li-name">Rotisserie Chicken × 2</div><div class="li-note">Back of store — freshest after 11am</div></div><div class="li-price">$9.98</div></div>
+  <div class="list-item" id="li-2"><div class="chk" onclick="chk('li-2',this)"></div><div class="li-info"><div class="li-name">Kirkland Salmon (3 lb bag)</div><div class="li-note">Frozen section</div></div><div class="li-price">~$22</div></div>
+  <div class="list-item" id="li-3"><div class="chk" onclick="chk('li-3',this)"></div><div class="li-info"><div class="li-name">Ground Beef 80/20 (3 lb)</div><div class="li-note">Freeze half for next week</div></div><div class="li-price">~$14</div></div>
+
+  <div class="cat-label" style="margin-top:8px;">🍽️ Ready to Heat</div>
+  <div class="list-item" id="li-4"><div class="chk" onclick="chk('li-4',this)"></div><div class="li-info"><div class="li-name">Kirkland Family Lasagna</div><div class="li-note">Refrigerated prepared meals section</div></div><div class="li-price">~$16</div></div>
+  <div class="list-item" id="li-5"><div class="chk" onclick="chk('li-5',this)"></div><div class="li-info"><div class="li-name">Mandarin Orange Chicken</div><div class="li-note">Frozen section · 3 lb bag</div></div><div class="li-price">~$13</div></div>
+
+  <div class="cat-label" style="margin-top:8px;">🥦 Produce & Sides</div>
+  <div class="list-item" id="li-6"><div class="chk" onclick="chk('li-6',this)"></div><div class="li-info"><div class="li-name">Steam Bag Rice (pack)</div><div class="li-note">Or large rice bag — dry goods aisle</div></div><div class="li-price">~$8</div></div>
+  <div class="list-item" id="li-7"><div class="chk" onclick="chk('li-7',this)"></div><div class="li-info"><div class="li-name">Frozen Broccoli (large bag)</div><div class="li-note">Lasts 3–4 weeks</div></div><div class="li-price">~$7</div></div>
+  <div class="list-item" id="li-8"><div class="chk" onclick="chk('li-8',this)"></div><div class="li-info"><div class="li-name">Kirkland Fried Rice</div><div class="li-note">Frozen — microwave 4 min</div></div><div class="li-price">~$10</div></div>
+  <div class="list-item" id="li-9"><div class="chk" onclick="chk('li-9',this)"></div><div class="li-info"><div class="li-name">Salad Kit (2-pack)</div><div class="li-note">Pairs with lasagna Wednesday</div></div><div class="li-price">~$6</div></div>
+
+  <div class="cat-label" style="margin-top:8px;">🧀 Dairy & Staples</div>
+  <div class="list-item" id="li-10"><div class="chk" onclick="chk('li-10',this)"></div><div class="li-info"><div class="li-name">Shredded Mexican Cheese Blend</div><div class="li-note">For tacos Monday</div></div><div class="li-price">~$9</div></div>
+  <div class="list-item" id="li-11"><div class="chk" onclick="chk('li-11',this)"></div><div class="li-info"><div class="li-name">Flour Tortillas (large pack)</div><div class="li-note">Kirkland — lasts 2–3 weeks</div></div><div class="li-price">~$5</div></div>
+  <div class="list-item" id="li-12"><div class="chk" onclick="chk('li-12',this)"></div><div class="li-info"><div class="li-name">Kirkland Minced Garlic (jar)</div><div class="li-note">Always have it — lasts months</div></div><div class="li-price">~$6</div></div>
+
+  <div class="total-row">
+    <div class="total-line"><span class="lbl">Estimated total</span><span class="val" style="color:var(--navy);">~$125</span></div>
+    <div class="total-line"><span class="lbl">Dinners covered</span><span class="val" style="color:var(--green);">4 nights</span></div>
+    <div class="total-line"><span class="lbl">Cost per person per meal</span><span class="val" style="color:var(--green);">~$3.60</span></div>
+    <div class="total-line"><span class="lbl">vs. eating out per person</span><span class="val" style="color:var(--red);">~$33</span></div>
+  </div>
+
+  <button class="btn-full btn-red" onclick="sendSMS('lesley')">📱 Send List to Lesley (770-630-5476)</button>
+  <button class="btn-full btn-navy" onclick="sendSMS('thomas')">📱 Send to My Phone (404-877-2899)</button>
+  <button class="btn-full btn-outline" onclick="window.open('https://www.costco.com/warehouse-savings.html','_blank')">🏷️ View Costco Weekly Deals</button>
+
+</div>
+
+<!-- ============= AI CHEF ============= -->
+<div id="s-ai" class="section">
+
+  <div class="section-title">AI Chef</div>
+  <div class="section-sub">Tell me what's on sale — I'll build your week around it.</div>
+
+  <div class="ai-card">
+    <div class="ai-lbl">✨ Live Meal Builder</div>
+    <div class="ai-title">What's on sale at Costco today?</div>
+    <div class="ai-desc">Type any proteins or items you see on sale right now. I'll build 4 dinners around the best deals for your family.</div>
+    <div class="ai-row">
+      <input class="ai-input" id="saleIn" placeholder="e.g. chicken thighs $1.99/lb, pork on sale..." />
+      <button class="btn-ai" onclick="aiMeals()">Build</button>
+    </div>
+    <div class="ai-resp" id="aiResp1"></div>
+  </div>
+
+  <div class="ai-card">
+    <div class="ai-lbl">🍽️ Quick Question</div>
+    <div class="ai-title">Ask me anything</div>
+    <div class="ai-desc">What can I make with leftover chicken? What's good for Daniel tonight? How do I season this salmon?</div>
+    <div class="ai-row">
+      <input class="ai-input" id="qIn" placeholder="Ask a meal question..." />
+      <button class="btn-ai" onclick="aiAsk()">Ask</button>
+    </div>
+    <div class="ai-resp" id="aiResp2"></div>
+  </div>
+
+  <div class="card card-pad">
+    <div style="font-weight:600; font-size:14px; margin-bottom:10px;">📲 Share AI Meal Plan</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">After I build your meal plan above, send it straight to Lesley so she knows what to expect this week.</p>
+    <button class="btn-full btn-red" style="margin-bottom:8px;" onclick="sendSMS('lesley')">Send to Lesley</button>
+    <button class="btn-full btn-outline" onclick="sendSMS('thomas')">Send to Thomas</button>
+  </div>
+
+</div>
+
+<!-- ============= DEALS ============= -->
+<div id="s-deals" class="section">
+
+  <div class="section-title">Costco Deals</div>
+  <div class="section-sub">Tell me what you see — I'll tell you what to buy.</div>
+
+  <div class="card card-pad">
+    <div style="font-weight:600; font-size:14px; margin-bottom:4px;">📸 What do you see on sale?</div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">Type in any sale items right now. I'll tell you if it's worth it and what meals you can make.</p>
+    <textarea class="deal-ta" id="dealIn" placeholder="e.g. Pork tenderloin 2-pack $3.99/lb · Tilapia $6.99/lb..."></textarea>
+    <button class="btn-full btn-navy" style="margin-top:10px; margin-bottom:0;" onclick="aiDeal()">Analyze These Deals</button>
+    <div class="deal-result" id="dealOut"></div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic" style="background:#d1fae5;">🐔</div>
+    <div>
+      <div class="tip-title">Rotisserie Chicken: Always $4.99</div>
+      <div class="tip-desc">Costco sells it below cost to get you in the store. Best food deal in America. Always grab 2 — use one fresh, freeze the other.</div>
+      <div class="tip-save">Saves ~$35 vs. restaurant equivalent</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic" style="background:#fff3cd;">⭐</div>
+    <div>
+      <div class="tip-title">Executive Membership = Free Money</div>
+      <div class="tip-desc">At $600+/month Costco spending, the 2% cashback earns $144+/year. Upgrade costs $65 more — pays itself off in 4 months.</div>
+      <div class="tip-save">Net gain: ~$79–103/year</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ic" style="background:#ede9fe;">🏷️</div>
+    <div>
+      <div class="tip-title">How to Find Your Store's Deals</div>
+      <div class="tip-desc">Open Costco app → tap "Warehouse" at bottom → tap "Savings" to see deals specific to your McDonough store before you walk in.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============= BUDGET ============= -->
+<div id="s-budget" class="section">
+
+  <div class="section-title">Budget Tracker</div>
+  <div class="section-sub">June 2026 · Glanton Household</div>
+
+  <div class="b-grid">
+    <div class="bcard">
+      <div class="bc-lbl">Grocery Budget</div>
+      <div class="bc-val navy">$650</div>
+      <div class="bc-sub">Monthly target</div>
+    </div>
+    <div class="bcard">
+      <div class="bc-lbl">Spent So Far</div>
+      <div class="bc-val gold">$238</div>
+      <div class="bc-sub">Week 2 of 4</div>
+      <div class="prog"><div class="prog-fill o" style="width:37%"></div></div>
+    </div>
+    <div class="bcard">
+      <div class="bc-lbl">Dining Budget</div>
+      <div class="bc-val navy">$1,100</div>
+      <div class="bc-sub">Fri · Sat · Sun</div>
+    </div>
+    <div class="bcard">
+      <div class="bc-lbl">Dining Spent</div>
+      <div class="bc-val green">$312</div>
+      <div class="bc-sub">On track ✓</div>
+      <div class="prog"><div class="prog-fill g" style="width:28%"></div></div>
+    </div>
+    <div class="bcard span2">
+      <div class="bc-lbl">Monthly Savings vs. March 2026</div>
+      <div style="display:flex; align-items:center; gap:14px; margin-top:8px;">
+        <div><div style="font-size:11px;color:var(--muted);">March (no system)</div><div class="bc-val red" style="font-size:22px;">$1,878</div></div>
+        <div style="font-size:22px;color:var(--muted);">→</div>
+        <div><div style="font-size:11px;color:var(--muted);">New system</div><div class="bc-val green" style="font-size:22px;">$1,750</div></div>
+        <div style="margin-left:auto; text-align:right;"><div style="font-size:11px;color:var(--muted);">Saving</div><div class="bc-val green" style="font-size:22px;">$128</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-pad">
+    <div style="font-weight:600; font-size:15px; margin-bottom:12px;">This Week</div>
+    <div class="spend-row"><div class="spend-left"><div class="spend-ic" style="background:#d1fae5;">🛒</div><div><div class="spend-name">Costco Run</div><div class="spend-sub">Sunday June 22</div></div></div><div class="spend-amt" style="color:var(--navy);">$115</div></div>
+    <div class="spend-row"><div class="spend-left"><div class="spend-ic" style="background:#fce7f3;">🍽️</div><div><div class="spend-name">Friday Dinner Out</div><div class="spend-sub">Dining · on budget</div></div></div><div class="spend-amt" style="color:var(--red);">$78</div></div>
+    <div class="spend-row"><div class="spend-left"><div class="spend-ic" style="background:#fce7f3;">🍽️</div><div><div class="spend-name">Saturday Dinner Out</div><div class="spend-sub">Dining · on budget</div></div></div><div class="spend-amt" style="color:var(--red);">$110</div></div>
+    <div class="spend-row"><div class="spend-left"><div class="spend-ic" style="background:#fef3c7;">🛍️</div><div><div class="spend-name">Kroger Fill-ins</div><div class="spend-sub">Wednesday</div></div></div><div class="spend-amt" style="color:var(--navy);">$45</div></div>
+  </div>
+
+</div>
+</div>
+
+<!-- FAB -->
+<button class="fab" onclick="tab('ai')" title="AI Chef">✨</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Phone numbers
+  const THOMAS = '14048772899';
+  const LESLEY = '17706305476';
+  const APP_URL = 'https://drglanton.github.io/Goldenrod/meal-planner.html';
+
+  // Tab switch
+  function tab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('s-' + id).classList.add('active');
+    const ids = ['planner','list','ai','deals','budget'];
+    document.querySelectorAll('.tab')[ids.indexOf(id)].classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  // Toggle day
+  function toggleDay(d) {
+    const b = document.getElementById('b-' + d);
+    b.classList.toggle('open');
+  }
+
+  // Check list item
+  function chk(id, el) {
+    const item = document.getElementById(id);
+    item.classList.toggle('checked');
+    el.classList.toggle('on');
+    el.textContent = el.classList.contains('on') ? '✓' : '';
+    updateBadge();
+  }
+
+  function updateBadge() {
+    const total = document.querySelectorAll('.list-item').length;
+    const done = document.querySelectorAll('.list-item.checked').length;
+    const left = total - done;
+    const badge = document.getElementById('listBadge');
+    badge.textContent = left === 0 ? '✓ All done!' : left + ' items left';
+    badge.className = left === 0 ? 'badge green' : 'badge';
+  }
+
+  // Add to list
+  function addList(day, btn) {
+    btn.classList.add('added');
+    btn.textContent = '✓ Added to Shopping List';
+    btn.disabled = true;
+    showToast('Added to your Costco list!');
+  }
+
+  // SMS sharing — opens native SMS app with pre-filled message
+  function sendSMS(who) {
+    const num = who === 'thomas' ? THOMAS : LESLEY;
+    const name = who === 'thomas' ? 'Thomas' : 'Lesley';
+
+    // Build checked item summary
+    const checked = [];
+    const unchecked = [];
+    document.querySelectorAll('.list-item').forEach(item => {
+      const n = item.querySelector('.li-name').textContent;
+      if (item.classList.contains('checked')) checked.push('✓ ' + n);
+      else unchecked.push('• ' + n);
+    });
+
+    let msg = '🛒 Glanton Kitchen — Costco List\n';
+    msg += 'Week of June 20\n\n';
+
+    if (unchecked.length > 0) {
+      msg += 'Still need:\n' + unchecked.join('\n');
+    }
+
+    if (checked.length > 0) {
+      msg += '\n\nAlready got:\n' + checked.join('\n');
+    }
+
+    msg += '\n\n📱 Full app: ' + APP_URL;
+
+    // Use sms: protocol — opens native Messages app
+    const smsLink = 'sms:+' + num + '?body=' + encodeURIComponent(msg);
+    window.open(smsLink, '_self');
+    showToast('Opening Messages for ' + name + '...');
+  }
+
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // AI Meals
+  async function aiMeals() {
+    const v = document.getElementById('saleIn').value.trim();
+    if (!v) { showToast('Tell me what\'s on sale first!'); return; }
+    const r = document.getElementById('aiResp1');
+    r.classList.add('on');
+    r.innerHTML = '<div style="display:flex;align-items:center;gap:8px;opacity:0.8;"><div class="dots"><span></span><span></span><span></span></div> Building your week...</div>';
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6', max_tokens: 1000,
+          messages: [{ role: 'user', content: `You are a meal planner for the Glanton family — Thomas, Lesley, and teenage son Daniel in McDonough, GA. They shop at Costco. Family taste profile: Southern comfort food, grilled proteins, Tex-Mex, Italian/pasta, fried chicken. Need 4 weeknight dinners (Mon–Thu), 20 min or less prep.\n\nOn sale today: ${v}\n\nBuild 4 dinners using these items. For each: meal name, Costco items needed, one-sentence prep, estimated family cost. Friendly tone, use emojis, keep it practical.` }]
+        })
+      });
+      const d = await res.json();
+      r.innerHTML = (d.content?.[0]?.text || 'Try again.').replace(/\n/g,'<br>');
+    } catch(e) { r.innerHTML = 'Connection issue — try again.'; }
+  }
+
+  // AI Ask
+  async function aiAsk() {
+    const v = document.getElementById('qIn').value.trim();
+    if (!v) return;
+    const r = document.getElementById('aiResp2');
+    r.classList.add('on');
+    r.innerHTML = '<div style="display:flex;align-items:center;gap:8px;opacity:0.8;"><div class="dots"><span></span><span></span><span></span></div> Thinking...</div>';
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6', max_tokens: 600,
+          messages: [{ role: 'user', content: `You are a friendly meal advisor for the Glanton family (Thomas, Lesley, teenage son Daniel) in McDonough, GA. They shop at Costco and like Southern food, grilled proteins, Tex-Mex, and pasta. Answer briefly and practically: ${v}` }]
+        })
+      });
+      const d = await res.json();
+      r.innerHTML = (d.content?.[0]?.text || 'Try again.').replace(/\n/g,'<br>');
+    } catch(e) { r.innerHTML = 'Connection issue — try again.'; }
+  }
+
+  // AI Deal
+  async function aiDeal() {
+    const v = document.getElementById('dealIn').value.trim();
+    if (!v) { showToast('Enter the deals you see!'); return; }
+    const r = document.getElementById('dealOut');
+    r.classList.add('on');
+    r.innerHTML = '<div style="color:#065f46;">Analyzing deals...</div>';
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-6', max_tokens: 800,
+          messages: [{ role: 'user', content: `You are a Costco deal expert for the Glanton family. Monthly grocery budget $650. Need 4 weeknight dinners for 3–4 people. Like Southern food, grilled proteins, Tex-Mex, pasta.\n\nDeals they see: ${v}\n\nFor each: good deal? Buy it? How many meals? What to make. End with total spend recommendation. Brief, practical, use emojis.` }]
+        })
+      });
+      const d = await res.json();
+      r.innerHTML = (d.content?.[0]?.text || 'Try again.').replace(/\n/g,'<br>');
+    } catch(e) { r.innerHTML = 'Try again.'; }
+  }
+
+  // Enter key support
+  document.getElementById('saleIn').addEventListener('keydown', e => { if(e.key==='Enter') aiMeals(); });
+  document.getElementById('qIn').addEventListener('keydown', e => { if(e.key==='Enter') aiAsk(); });
+</script>
+</body>
+</html>
